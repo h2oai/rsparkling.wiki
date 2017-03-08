@@ -1,4 +1,4 @@
-# RSparkling in Windows - Trouble Shooting
+# Trouble Shooting in Windows
 
 This page is used to provide tips for trouble shooting when using RSparkling on Windows.
 
