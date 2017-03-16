@@ -86,8 +86,11 @@ To fix this error, download the files manually from the Maven repository.
         at org.apache.spark.util.Utils$.fetchFile(Utils.scala:471)
 ```
 
-This is caused because `HADOOP_HOME` environment variable is not explicitly set. Set to `the HADOOP_HOME` environment to `%SPARK_HOME%/tmp/hadoop`.
+This is caused because `HADOOP_HOME` environment variable is not explicitly set. Set to `the HADOOP_HOME` environment to `%SPARK_HOME%/tmp/hadoop` or location where `bin\winutils.exe` is located.
 
+Download winutils.exe binary from https://github.com/steveloughran/winutils repository.
+
+> Note: You need to select correct Hadoop version which is compatible with your Spark distribution. Hadoop version is often encoded in spark download name, for example, ` spark-2.1.0-bin-hadoop2.6.tgz`.
 
 ### Error from running `copy_to`
 
@@ -111,8 +114,25 @@ Go to the command prompt and write:
 
 `\path\to\winutils\Winutils.exe chmod 777 \tmp\hive`
 
+You can also create a file `hive-site.xml` in `%HADOOP_HOME%\conf` and modify location of default Hive scratch dir (which is `/tmp/hive`):
+```
+<configuration>
+  <property>
+    <name>hive.exec.scratchdir</name>
+    <value>/Users/michal/hive/</value>
+    <description>Scratch space for Hive jobs</description>
+  </property>
+</configuration>
+```
+
+In this case, do not forget to set the variable `HADOOP_CONF_DIR`:
+```
+SET HADOOP_CONF_DIR=%HADOOP_HOME%\conf
+```
+
 ## References
 
 * [Main documentation site for RSparkling](https://github.com/h2oai/rsparkling)
 * [H2O.ai website](http://h2o.ai)
 * Code for the example shown below is [here](https://github.com/h2oai/rsparkling/blob/master/README.md).
+* [Running Spark Applications on Windows](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/content/spark-tips-and-tricks-running-spark-windows.html)
