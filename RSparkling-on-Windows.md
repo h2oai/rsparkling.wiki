@@ -130,6 +130,8 @@ In this case, do not forget to set the variable `HADOOP_CONF_DIR`:
 SET HADOOP_CONF_DIR=%HADOOP_HOME%\conf
 ```
 
+If the previous does not work, you can delete the `metastore_db` folder in your R working directory.
+
 ## References
 
 * [Main documentation site for RSparkling](https://github.com/h2oai/rsparkling)
